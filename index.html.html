@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pamela Lins — Portfólio de Projetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0a0d;
+    --ink-soft:#171216;
+    --rose:#cf7c9c;
+    --rose-soft:#e3a8bf;
+    --rose-deep:#a2506e;
+    --purple:#7c5a8c;
+    --purple-deep:#4c3455;
+    --blush:#f7ecf0;
+    --cream:#efe2e0;
+    --white:#fbf7f8;
+    --line:rgba(215,178,193,0.18);
+    --line-dark:rgba(124,90,140,0.35);
+    --serif:'Fraunces', serif;
+    --sans:'Manrope', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--blush);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--rose-deep);color:var(--white);}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--rose-soft);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:26px;height:1px;
+    background:var(--rose);
+    display:inline-block;
+  }
+
+  /* ---------- PAGE RAIL (signature element) ---------- */
+  .rail{
+    position:fixed;
+    left:0; top:0; bottom:0;
+    width:64px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    border-right:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(12,10,13,0.7), rgba(12,10,13,0.35));
+    backdrop-filter:blur(6px);
+  }
+  .rail-track{
+    position:relative;
+    height:340px;
+    width:1px;
+    background:var(--line-dark);
+  }
+  .rail-fill{
+    position:absolute;
+    top:0;left:0;
+    width:1px;
+    height:0%;
+    background:linear-gradient(180deg, var(--rose), var(--purple));
+    transition:height .35s ease;
+  }
+  .rail-index{
+    position:absolute;
+    top:-42px;left:50%;
+    transform:translateX(-50%);
+    font-family:var(--serif);
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--rose-soft);
+    white-space:nowrap;
+  }
+  .rail-index span{opacity:.45;font-size:11px;}
+  .rail-label{
+    position:absolute;
+    bottom:-54px;left:50%;
+    transform:translateX(-50%) rotate(180deg);
+    writing-mode:vertical-rl;
+    font-size:9px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:rgba(247,236,240,0.35);
+  }
+  @media (max-width:860px){ .rail{display:none;} }
+
+  main{margin-left:64px;}
+  @media (max-width:860px){ main{margin-left:0;} }
+
+  section{
+    position:relative;
+    padding:min(14vw,140px) 8vw;
+    border-bottom:1px solid var(--line);
+  }
+  .section-inner{max-width:1040px;margin:0 auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 12%, rgba(124,90,140,0.35), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(207,124,156,0.25), transparent 60%),
+      var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(52px, 9vw, 118px);
+    line-height:0.96;
+    letter-spacing:-0.01em;
+    color:var(--white);
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    background:linear-gradient(100deg, var(--rose-soft), var(--purple) 70%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero .role{
+    margin-top:26px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(18px,2.4vw,26px);
+    color:var(--rose-soft);
+    max-width:640px;
+    text-wrap:balance;
+  }
+  .hero .desc{
+    margin-top:34px;
+    max-width:480px;
+    font-size:16px;
+    color:rgba(247,236,240,0.72);
+    font-weight:300;
+  }
+  .hero-foot{
+    margin-top:90px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    max-width:900px;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .hero-foot .scroll-cue{
+    font-size:11px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:rgba(247,236,240,0.4);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .scroll-cue .line{width:1px;height:36px;background:linear-gradient(180deg,var(--rose),transparent);animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* ---------- LIGHT SECTION VARIANT ---------- */
+  .light{
+    background:var(--blush);
+    color:var(--ink);
+    border-bottom:1px solid rgba(76,52,85,0.12);
+  }
+  .light .eyebrow{color:var(--rose-deep);}
+  .light .eyebrow::before{background:var(--rose-deep);}
+  .light h2, .light h3{color:var(--ink);}
+
+  h2.title{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(32px,4.2vw,56px);
+    line-height:1.08;
+    margin-top:18px;
+    max-width:720px;
+    text-wrap:balance;
+  }
+  .lede{
+    margin-top:26px;
+    max-width:620px;
+    font-size:17px;
+    font-weight:300;
+    color:rgba(247,236,240,0.78);
+    text-wrap:pretty;
+  }
+  .light .lede{color:rgba(12,10,13,0.72);}
+  .about-body{
+    margin-top:28px;
+    max-width:640px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .about-body p{
+    font-size:16px;
+    font-weight:300;
+    color:rgba(12,10,13,0.75);
+    margin:0;
+  }
+  .about-body p.lede{
+    font-size:17px;
+    margin:0;
+    max-width:none;
+  }
+
+  /* columns */
+  .grid3{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:rgba(76,52,85,0.14);
+    border:1px solid rgba(76,52,85,0.14);
+  }
+  @media (max-width:760px){ .grid3{grid-template-columns:1fr;} }
+  .col{
+    background:var(--blush);
+    padding:40px 32px;
+  }
+  .col-head{
+    min-height:78px;
+  }
+  .col .num{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:14px;
+    color:var(--rose-deep);
+  }
+  .col h4{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:22px;
+    margin:14px 0 0;
+    line-height:1.25;
+    text-wrap:balance;
+  }
+  .col ul{margin-top:18px;}
+  .col li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:10px;
+    font-size:14.5px;
+    color:rgba(12,10,13,0.75);
+  }
+  .col li::before{
+    content:'';
+    position:absolute;left:0;top:9px;
+    width:6px;height:1px;
+    background:var(--purple-deep);
+  }
+
+  /* bullets on dark */
+  .bullets li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:11px;
+    font-size:15px;
+    color:rgba(247,236,240,0.8);
+  }
+  .bullets li::before{
+    content:'';
+    position:absolute;left:0;top:9px;
+    width:7px;height:1px;
+    background:var(--rose);
+  }
+
+  /* ---------- CASE STUDIES ---------- */
+  .case{
+    position:relative;
+  }
+  .case-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .case-num{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:15px;
+    color:var(--rose-soft);
+    letter-spacing:0.05em;
+  }
+  .light .case-num{color:var(--rose-deep);}
+  .case-tag{
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    padding:8px 16px;
+    border:1px solid var(--line-dark);
+    border-radius:999px;
+    color:var(--purple);
+    font-weight:600;
+  }
+  .light .case-tag{border-color:rgba(124,90,140,0.35);color:var(--purple-deep);}
+  .case h3.case-name{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(38px,6vw,72px);
+    margin-top:20px;
+    line-height:1;
+  }
+  .case .case-line{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:18px;
+    color:var(--rose-soft);
+    margin-top:14px;
+    text-wrap:balance;
+  }
+  .light .case-line{color:var(--rose-deep);}
+  .case-body{
+    margin-top:54px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  @media (max-width:760px){ .case-body{grid-template-columns:1fr;gap:36px;} }
+  .case-block .label{
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--purple);
+    font-weight:700;
+    margin-bottom:14px;
+    display:block;
+  }
+  .light .case-block .label{color:var(--purple-deep);}
+  .case-block p{
+    font-size:15.5px;
+    font-weight:300;
+    color:rgba(247,236,240,0.78);
+  }
+  .light .case-block p{color:rgba(12,10,13,0.75);}
+
+  .ig-btn{
+    margin-top:44px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    border:1px solid var(--rose);
+    border-radius:999px;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--rose-soft);
+    transition:all .3s ease;
+  }
+  .ig-btn:hover{background:var(--rose);color:var(--ink);}
+  .light .ig-btn{color:var(--rose-deep);border-color:var(--rose-deep);}
+  .light .ig-btn:hover{background:var(--rose-deep);color:var(--white);}
+
+  /* ---------- OTHER PROJECTS ---------- */
+  .other-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:760px){ .other-grid{grid-template-columns:1fr;} }
+  .other-card{
+    padding:34px 28px;
+    border:1px solid var(--line-dark);
+    border-radius:4px;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .other-card:hover{border-color:var(--rose);transform:translateY(-4px);}
+  .other-card h4{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:20px;
+    color:var(--white);
+    margin-bottom:12px;
+  }
+  .other-card p{font-size:14px;color:rgba(247,236,240,0.65);font-weight:300;}
+
+  /* ---------- DIFERENCIAIS ---------- */
+  .diff-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:rgba(76,52,85,0.14);
+    border:1px solid rgba(76,52,85,0.14);
+  }
+  @media (max-width:640px){ .diff-grid{grid-template-columns:1fr;} }
+  .diff-card{
+    background:var(--blush);
+    padding:44px 36px;
+  }
+  .diff-card .num{
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--rose-deep);
+    font-size:14px;
+  }
+  .diff-card h4{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:24px;
+    margin:16px 0 14px;
+  }
+  .diff-card p{font-size:14.5px;color:rgba(12,10,13,0.72);font-weight:300;}
+
+  /* ---------- SERVICES ---------- */
+  .service-list{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 60px;
+  }
+  @media (max-width:640px){ .service-list{grid-template-columns:1fr;} }
+  .service-list li{
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    font-family:var(--serif);
+    font-size:19px;
+    font-weight:400;
+    color:var(--white);
+  }
+  .service-list li::after{
+    content:'—';
+    color:var(--purple);
+    font-size:14px;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 0%, rgba(124,90,140,0.28), transparent 65%),
+      var(--ink);
+  }
+  .closing .section-inner{max-width:760px;}
+  .closing h2{
+    font-family:var(--serif);
+    font-weight:400;
+    font-style:italic;
+    font-size:clamp(28px,4vw,44px);
+    line-height:1.3;
+    color:var(--white);
+    margin-top:22px;
+  }
+  .closing p.desc{
+    margin:26px auto 0;
+    max-width:520px;
+    font-size:16px;
+    font-weight:300;
+    color:rgba(247,236,240,0.72);
+  }
+  .wa-btn{
+    margin-top:48px;
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 40px;
+    background:linear-gradient(100deg, var(--rose), var(--purple));
+    border-radius:999px;
+    color:var(--ink);
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    transition:transform .3s ease, box-shadow .3s ease;
+    box-shadow:0 12px 40px -12px rgba(207,124,156,0.5);
+  }
+  .wa-btn:hover{transform:translateY(-3px);box-shadow:0 18px 48px -12px rgba(207,124,156,0.65);}
+
+  footer{
+    padding:40px 8vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:rgba(247,236,240,0.4);
+    flex-wrap:wrap;
+    gap:12px;
+    margin-left:64px;
+  }
+  @media (max-width:860px){ footer{margin-left:0;} }
+
+  /* ---------- AMBIENT MOTION (hero) ---------- */
+  .hero{overflow:hidden;}
+  .hero::before, .hero::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    filter:blur(70px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero::before{
+    width:520px;height:520px;
+    top:-140px;right:-100px;
+    background:radial-gradient(circle, rgba(124,90,140,0.45), transparent 70%);
+    animation:float1 16s ease-in-out infinite;
+  }
+  .hero::after{
+    width:420px;height:420px;
+    bottom:-160px;left:-80px;
+    background:radial-gradient(circle, rgba(207,124,156,0.4), transparent 70%);
+    animation:float2 20s ease-in-out infinite;
+  }
+  @keyframes float1{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(-40px,50px) scale(1.12);}
+  }
+  @keyframes float2{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(50px,-30px) scale(1.08);}
+  }
+  .hero .section-inner{position:relative;z-index:1;}
+
+  .hero h1 em{
+    background-size:200% auto;
+    animation:sheen 6s ease-in-out infinite;
+  }
+  @keyframes sheen{
+    0%,100%{background-position:0% center;}
+    50%{background-position:100% center;}
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.16,.8,.3,1), transform .8s cubic-bezier(.16,.8,.3,1);
+  }
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal-stagger.in-view > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in-view > *:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.in-view > *:nth-child(2){transition-delay:.15s;}
+  .reveal-stagger.in-view > *:nth-child(3){transition-delay:.25s;}
+  .reveal-stagger.in-view > *:nth-child(4){transition-delay:.35s;}
+  .reveal-stagger.in-view > *:nth-child(5){transition-delay:.45s;}
+  .reveal-stagger.in-view > *:nth-child(6){transition-delay:.55s;}
+  .reveal-stagger.in-view > *:nth-child(7){transition-delay:.65s;}
+  .reveal-stagger.in-view > *:nth-child(8){transition-delay:.75s;}
+
+  /* extra hover motion */
+  .col{transition:transform .4s ease, background .4s ease;}
+  .col:hover{transform:translateY(-6px);}
+  .diff-card{transition:transform .4s ease;}
+  .diff-card:hover{transform:translateY(-6px);}
+  .service-list li{transition:padding-left .3s ease, color .3s ease;}
+  .service-list li:hover{padding-left:10px;color:var(--rose-soft);}
+  .case-name{transition:letter-spacing .5s ease;}
+  .case:hover .case-name{letter-spacing:0.01em;}
+  .wa-btn{background-size:200% auto;animation:sheen 5s ease-in-out infinite;}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .scroll-cue .line{animation:none;}
+    .hero::before, .hero::after{animation:none;}
+    .hero h1 em, .wa-btn{animation:none;}
+    .reveal, .reveal-stagger > *{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-hidden="true">
+  <div class="rail-track">
+    <div class="rail-fill" id="railFill"></div>
+    <div class="rail-index" id="railIndex">01<span>/12</span></div>
+    <div class="rail-label">Portfólio</div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- PÁGINA 1 — CAPA -->
+  <section class="hero" data-page="01" id="p1">
+    <div class="section-inner" style="max-width:1040px;">
+      <h1>Pamela<br><em>Lins</em></h1>
+      <p class="role">Estratégia de Comunicação, Conteúdo e Posicionamento Digital</p>
+      <p class="desc">Portfólio de projetos — planejamento, criação e desenvolvimento de conteúdos digitais para marcas, empresas e negócios que buscam fortalecer sua comunicação e conexão com seus públicos.</p>
+      <div class="hero-foot">
+        <span class="scroll-cue"><span class="line"></span>Role para explorar</span>
+        <span class="eyebrow" style="margin:0;">Página 01 / 12</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 2 — SOBRE MIM -->
+  <section class="light" data-page="02" id="p2">
+    <div class="section-inner">
+      <span class="eyebrow">Sobre mim</span>
+      <h2 class="title reveal">Quem sou</h2>
+      <div class="about-body reveal-stagger">
+        <p class="lede">Sou publicitária com experiência em atendimento, planejamento de comunicação e desenvolvimento de estratégias de conteúdo para marcas de diferentes segmentos.</p>
+        <p>Minha atuação conecta estratégia e execução: desde o entendimento dos objetivos do negócio, definição de caminhos de comunicação e construção de narrativas, até o desenvolvimento de conteúdos, direcionamentos criativos e acompanhamento de entregas.</p>
+        <p>Tenho experiência com comunicação institucional, marcas B2B, saúde, eventos, serviços e projetos digitais, sempre buscando transformar informações e objetivos de negócio em conteúdos claros, relevantes e alinhados ao público.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 3 — COMO ATUO -->
+  <section data-page="03" id="p3">
+    <div class="section-inner">
+      <span class="eyebrow">Como atuo</span>
+      <h2 class="title reveal">Da estratégia ao conteúdo</h2>
+      <p class="lede">Meu trabalho começa antes da criação. Acredito que conteúdos relevantes precisam estar conectados ao posicionamento da marca, seus objetivos e às necessidades do público.</p>
+
+      <div class="grid3 reveal-stagger">
+        <div class="col">
+          <div class="col-head"><span class="num">I.</span>
+          <h4>Estratégia e planejamento</h4></div>
+          <ul>
+            <li>Diagnóstico de comunicação</li>
+            <li>Definição de objetivos e direcionamentos</li>
+            <li>Construção de linha editorial</li>
+            <li>Planejamento de pautas e calendário de conteúdo</li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="col-head"><span class="num">II.</span>
+          <h4>Conteúdo e narrativa</h4></div>
+          <ul>
+            <li>Desenvolvimento de textos e legendas</li>
+            <li>Roteiros para vídeos</li>
+            <li>Construção de campanhas</li>
+            <li>Adaptação de temas técnicos para diferentes públicos</li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="col-head"><span class="num">III.</span>
+          <h4>Direcionamento e execução</h4></div>
+          <ul>
+            <li>Briefings criativos</li>
+            <li>Acompanhamento de criação</li>
+            <li>Alinhamento com designers e equipes audiovisuais</li>
+            <li>Acompanhamento de captação e produção de vídeos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 4 — AUDIOVISUAL -->
+  <section data-page="04" id="p4">
+    <div class="section-inner">
+      <span class="eyebrow">Experiência com audiovisual</span>
+      <h2 class="title reveal">Conteúdo que vai além do texto</h2>
+      <p class="lede">Além da criação de conteúdos digitais, possuo experiência no acompanhamento de produções audiovisuais, conectando estratégia, roteiro e execução.</p>
+
+      <ul class="bullets reveal-stagger" style="margin-top:40px;max-width:520px;">
+        <li>Desenvolvimento de briefing para captação</li>
+        <li>Construção de ideias e direcionamentos criativos</li>
+        <li>Organização de referências visuais</li>
+        <li>Acompanhamento de gravações</li>
+        <li>Alinhamento entre objetivo da marca e entrega final</li>
+        <li>Avaliação de materiais para redes sociais</li>
+      </ul>
+
+      <p class="case-line" style="margin-top:44px;max-width:600px;">O objetivo é garantir que cada conteúdo tenha uma mensagem clara, uma narrativa coerente e esteja alinhado ao posicionamento da marca.</p>
+    </div>
+  </section>
+
+  <!-- PÁGINA 5 — CASE RARO MEDICINA -->
+  <section class="light case" data-page="05" id="p5">
+    <div class="section-inner">
+      <div class="case-top">
+        <div>
+          <span class="eyebrow">Case 01</span>
+        </div>
+        <span class="case-tag">Saúde · Medicina especializada</span>
+      </div>
+      <h3 class="case-name">Raro<br>Medicina</h3>
+      <p class="case-line">Comunicação em saúde com informação e responsabilidade.</p>
+
+      <div class="case-body reveal-stagger">
+        <div class="case-block">
+          <span class="label">Desafio</span>
+          <p>Comunicar temas relacionados à saúde mental, neurologia, psicologia, nutrição e qualidade de vida de forma acessível, responsável e alinhada à credibilidade dos profissionais.</p>
+        </div>
+        <div class="case-block">
+          <span class="label">Atuação</span>
+          <p>Planejamento de conteúdos, desenvolvimento de pautas educativas, criação de textos para redes sociais, organização de temas por áreas de atuação e adaptação de informações técnicas para uma linguagem próxima do público.</p>
+        </div>
+      </div>
+      <div class="case-block" style="margin-top:40px;max-width:620px;">
+        <span class="label">Objetivo</span>
+        <p>Fortalecer a presença digital da marca através de uma comunicação que transmita conhecimento, confiança e acolhimento.</p>
+      </div>
+
+      <a class="ig-btn" href="https://www.instagram.com/raro.medicina" target="_blank" rel="noopener">
+        Ver Instagram — @raro.medicina
+      </a>
+    </div>
+  </section>
+
+  <!-- PÁGINA 6 — CASE FUTURECOM -->
+  <section class="case" data-page="06" id="p6">
+    <div class="section-inner">
+      <div class="case-top">
+        <div>
+          <span class="eyebrow">Case 02</span>
+        </div>
+        <span class="case-tag">Eventos · Tecnologia · Economia digital</span>
+      </div>
+      <h3 class="case-name">Futurecom</h3>
+      <p class="case-line">Comunicação estratégica para um evento corporativo.</p>
+
+      <div class="case-body reveal-stagger">
+        <div class="case-block">
+          <span class="label">Desafio</span>
+          <p>Comunicar um evento de grande porte para diferentes públicos, incluindo empresas, profissionais e tomadores de decisão, destacando conteúdos, experiências e oportunidades.</p>
+        </div>
+        <div class="case-block">
+          <span class="label">Atuação</span>
+          <p>Planejamento editorial, criação de conteúdos institucionais e promocionais, desenvolvimento de campanhas digitais, construção de mensagens para diferentes públicos e direcionamento de peças e materiais.</p>
+        </div>
+      </div>
+      <div class="case-block" style="margin-top:40px;max-width:620px;">
+        <span class="label">Objetivo</span>
+        <p>Fortalecer a percepção de valor do evento e gerar conexão com uma audiência profissional.</p>
+      </div>
+
+      <a class="ig-btn" href="https://www.instagram.com/futurecom_oficial" target="_blank" rel="noopener">
+        Ver Instagram — @futurecom_oficial
+      </a>
+    </div>
+  </section>
+
+  <!-- PÁGINA 7 — CASE CONCRETE SHOW -->
+  <section class="light case" data-page="07" id="p7">
+    <div class="section-inner">
+      <div class="case-top">
+        <div>
+          <span class="eyebrow">Case 03</span>
+        </div>
+        <span class="case-tag">Eventos · Construção civil</span>
+      </div>
+      <h3 class="case-name">Concrete<br>Show</h3>
+      <p class="case-line">Conteúdo B2B para o mercado da construção.</p>
+
+      <div class="case-body reveal-stagger">
+        <div class="case-block">
+          <span class="label">Desafio</span>
+          <p>Transformar informações sobre atrações, negócios e oportunidades do evento em conteúdos relevantes para profissionais do setor.</p>
+        </div>
+        <div class="case-block">
+          <span class="label">Atuação</span>
+          <p>Desenvolvimento de pautas, criação de textos para redes sociais, comunicação de ingressos, atrações e experiências, e construção de mensagens direcionadas ao público profissional.</p>
+        </div>
+      </div>
+      <div class="case-block" style="margin-top:40px;max-width:620px;">
+        <span class="label">Objetivo</span>
+        <p>Aproximar a marca dos visitantes e reforçar o evento como espaço de conhecimento e relacionamento.</p>
+      </div>
+
+      <a class="ig-btn" href="https://www.instagram.com/concreteshowsa" target="_blank" rel="noopener">
+        Ver Instagram — @concreteshowsa
+      </a>
+    </div>
+  </section>
+
+  <!-- PÁGINA 8 — CASE NÚCLEO BHADRA -->
+  <section class="case" data-page="08" id="p8">
+    <div class="section-inner">
+      <div class="case-top">
+        <div>
+          <span class="eyebrow">Case 04</span>
+        </div>
+        <span class="case-tag">Bem-estar · Práticas integrativas</span>
+      </div>
+      <h3 class="case-name">Núcleo<br>Bhadra</h3>
+      <p class="case-line">Comunicação para bem-estar e desenvolvimento pessoal.</p>
+
+      <div class="case-body reveal-stagger">
+        <div class="case-block">
+          <span class="label">Desafio</span>
+          <p>Construir uma comunicação mais próxima e estratégica para apresentar serviços, experiências e valores da marca.</p>
+        </div>
+        <div class="case-block">
+          <span class="label">Atuação</span>
+          <p>Planejamento de conteúdos, desenvolvimento de pautas, criação de textos, organização de comunicação para redes sociais e desenvolvimento de conteúdos educativos e institucionais.</p>
+        </div>
+      </div>
+      <div class="case-block" style="margin-top:40px;max-width:620px;">
+        <span class="label">Objetivo</span>
+        <p>Criar uma presença digital mais conectada com o público e com a essência da marca.</p>
+      </div>
+
+      <a class="ig-btn" href="https://www.instagram.com/nucleobhadra" target="_blank" rel="noopener">
+        Ver Instagram — @nucleobhadra
+      </a>
+    </div>
+  </section>
+
+  <!-- PÁGINA 9 — OUTROS PROJETOS -->
+  <section class="light" data-page="09" id="p9">
+    <div class="section-inner">
+      <span class="eyebrow">Outros projetos</span>
+      <h2 class="title reveal">Experiências complementares</h2>
+
+      <div class="other-grid reveal-stagger">
+        <div class="other-card" style="background:var(--ink);">
+          <h4>SBB Languages</h4>
+          <p>Conteúdos institucionais e comunicação profissional para LinkedIn.</p>
+        </div>
+        <div class="other-card" style="background:var(--ink);">
+          <h4>CD Consult</h4>
+          <p>Conteúdos estratégicos para uma empresa especializada em audiovisual.</p>
+        </div>
+        <div class="other-card" style="background:var(--ink);">
+          <h4>FM Construções e Reformas</h4>
+          <p>Planejamento de comunicação e presença digital para empresa do setor de construção.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 10 — DIFERENCIAIS -->
+  <section data-page="10" id="p10">
+    <div class="section-inner">
+      <span class="eyebrow">Diferenciais</span>
+      <h2 class="title reveal">O que entrego</h2>
+
+      <div class="diff-grid reveal-stagger">
+        <div class="diff-card">
+          <span class="num">01</span>
+          <h4>Visão estratégica</h4>
+          <p>Entendo comunicação como ferramenta de posicionamento e relacionamento, não apenas publicação.</p>
+        </div>
+        <div class="diff-card">
+          <span class="num">02</span>
+          <h4>Capacidade de tradução</h4>
+          <p>Transformo assuntos técnicos e informações complexas em conteúdos claros e interessantes.</p>
+        </div>
+        <div class="diff-card">
+          <span class="num">03</span>
+          <h4>Olhar integrado</h4>
+          <p>Uno estratégia, texto, criação e execução para garantir consistência na comunicação.</p>
+        </div>
+        <div class="diff-card">
+          <span class="num">04</span>
+          <h4>Organização e relacionamento</h4>
+          <p>Experiência na gestão de demandas, alinhamento com clientes e acompanhamento de projetos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 11 — SERVIÇOS -->
+  <section data-page="11" id="p11">
+    <div class="section-inner">
+      <span class="eyebrow">Serviços</span>
+      <h2 class="title reveal">Como posso contribuir</h2>
+
+      <ul class="service-list reveal-stagger">
+        <li>Planejamento de conteúdo</li>
+        <li>Gestão estratégica de redes sociais</li>
+        <li>Desenvolvimento de linha editorial</li>
+        <li>Copywriting</li>
+        <li>Roteiros para vídeos</li>
+        <li>Direcionamento criativo</li>
+        <li>Acompanhamento audiovisual</li>
+        <li>Consultoria de comunicação digital</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PÁGINA 12 — CLOSING -->
+  <section class="closing" data-page="12" id="p12">
+    <div class="section-inner">
+      <span class="eyebrow" style="justify-content:center;">Vamos conversar</span>
+      <h2>"Estratégia, criatividade e conexão."</h2>
+      <p class="desc">A comunicação está em constante transformação, mas marcas fortes continuam tendo algo em comum: uma mensagem clara e uma conexão verdadeira com seu público. É a partir desse princípio que desenvolvo cada projeto.</p>
+      <a class="wa-btn" href="https://wa.me/5543984060674" target="_blank" rel="noopener">
+        Falar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Pamela Lins © 2026</span>
+  <span>Estratégia · Conteúdo · Posicionamento Digital</span>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('main section[data-page]');
+  const railFill = document.getElementById('railFill');
+  const railIndex = document.getElementById('railIndex');
+  const total = sections.length;
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const page = entry.target.getAttribute('data-page');
+          railIndex.innerHTML = page + '<span>/' + String(total).padStart(2,'0') + '</span>';
+          const pct = (parseInt(page) / total) * 100;
+          railFill.style.height = pct + '%';
+        }
+      });
+    }, { threshold: 0.5 });
+    sections.forEach(s => io.observe(s));
+  }
+
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  if ('IntersectionObserver' in window) {
+    const revealIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => revealIO.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
